@@ -9,6 +9,13 @@ def delegate_to_gemini(
     task_description: str, content: str, model: str = "gemini-1.5-pro"
 ) -> str:
     """Delegate a task to Gemini CLI for processing large documents or complex analysis"""
+    return _delegate_to_gemini(task_description, content, model)
+
+
+def _delegate_to_gemini(
+    task_description: str, content: str, model: str = "gemini-1.5-pro"
+) -> str:
+    """Internal delegation function - actual implementation"""
     import json
     import os
     import subprocess
@@ -62,7 +69,7 @@ def parse_document_with_gemini(
 ) -> str:
     """Parse and extract information from large documents using Gemini"""
     task = f"Parse and extract key information from this document. {parsing_instructions}".strip()
-    return delegate_to_gemini(task, document_content)
+    return _delegate_to_gemini(task, document_content)
 
 
 @mcp.tool
@@ -71,14 +78,14 @@ def analyze_code_with_gemini(
 ) -> str:
     """Analyze code using Gemini for complex analysis tasks"""
     task = f"Perform a {analysis_type} of this code. Provide insights, suggestions, and identify potential issues."
-    return delegate_to_gemini(task, code_content)
+    return _delegate_to_gemini(task, code_content)
 
 
 @mcp.tool
 def summarize_with_gemini(content: str, summary_length: str = "medium") -> str:
     """Summarize large content using Gemini"""
     task = f"Create a {summary_length} summary of this content, highlighting the key points and main ideas."
-    return delegate_to_gemini(task, content)
+    return _delegate_to_gemini(task, content)
 
 
 if __name__ == "__main__":
